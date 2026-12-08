@@ -1,0 +1,4 @@
+body{background-color: #cacfd2;font-family: Arial, sans-serif;line-height:1.6;}
+h1,h2{color:#a43;text-align:center;}
+p{color:#110000;padding:15px;}
+input[type="submit"] {   background-color: #007b;   color: white;   padding: 10px   20px ;   border: none;   border-radius: 5px ; }  input[type="submit"] :hover {   background-color: #0056b3 ;}
