@@ -9,7 +9,7 @@
 <body>
     <h1>Обо мне</h1>
     <a href="projects.html">Мои проекты</a>
-    <p>Меня зовут Даня, и я начинающий веб-разработчик и не только<3. Мне нравится изучать многие предметы, но Web-технологии люблю больше всего</p>
+    <p>Меня зовут Даня Боков, и я начинающий веб-разработчик и не только<3. Мне нравится изучать многие предметы, но Web-технологии люблю больше всего</p>
 <h2>Мои интересы и увлечения</h2>
 <ul>
     <li>Почитать книги</li>
@@ -33,7 +33,65 @@
 
     <input type="submit" value="Отправить">
 </form>
+    <div id="list">
+        <ul id="items"></ul>
+    </div>
+    <button
+            hx-get="/fragments/more-items.html"
+            hx-target="#items"
+            hx-swap="beforeend"
+            hx-indicator=".spinner">
+        Загрузить ещё
+    </button>
+    <form hx-post="/fragments/new-comment.html"
+          hx-target="#comments"
+          hx-swap="afterbegin">
+        <input name="author" placeholder="Ваше имя" required>
+        <textarea name="text" placeholder="Ваш комментарий" required></textarea>
+        <button type="submit">Отправить</button>
+    </form>
+    <input
+            type="search"
+            name="q"
+            hx-get="/fragments/search-results.html"
+            hx-trigger="keyup changed delay:300ms"
+            hx-target="#results"
+            autocomplete="off"
+            placeholder="Поиск...">
+    <div id="chat-messages" class="chat-messages">
+        <!-- Сюда будут подгружаться сообщения -->
+        <form hx-post="/fragments/new-message.html"
+              hx-target="#chat-messages"
+              hx-swap="afterbegin"
+              hx-indicator="#send-indicator">
+            <input type="text" name="message" placeholder="Введите сообщение..." required>
+            <button type="submit">Отправить</button>
+            <span id="send-indicator" class="indicator" style="display:none;">Отправка...</span>
+            <button hx-get="/fragments/history.html"
+                    hx-target="#chat-messages"
+                    hx-swap="beforeend"
+                    hx-indicator="#load-indicator">
+                Загрузить историю
+            </button>
+            <span id="load-indicator" class="indicator" style="display:none;">Загрузка...</span>
+        </form>
+    </div>
+    <div id="results"></div>
+    <div id="comments"></div>
+    <div class="spinner" style="display:none;">Загрузка...</div>
+    <div id="chat"></div>
+    <button hx-get="fragments/pagination.html" hx-target="#chat" hx-swap="afterbegin" hx-indicator="#history-loader">
+        Загрузить историю
+    </button>
+    <span id="history-loader" class="htmx-indicator">Загрузка истории...</span>
+    <form hx-get="fragments/new-message.html" hx-target="#chat" hx-swap="beforeend" hx-indicator="#send-loader">
+        <input type="text" name="text">
+        <button type="submit">Отправить</button>
+        <span id="send-loader" class="htmx-indicator">Отправка...</span>
+    </form>
     <script src="script.js"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.min.js"></script>
 </body>
 
 </html>
